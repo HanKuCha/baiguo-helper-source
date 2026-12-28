@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="409"
+    android:versionName="4.9"
+    android:compileSdkVersion="34"
+    android:compileSdkVersionCodename="14"
+    package="com.hgdj.mod"
+    platformBuildVersionCode="34"
+    platformBuildVersionName="14">
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="34"/>
+    <queries>
+        <package android:name="com.phoenix.read"/>
+    </queries>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32"/>
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29"/>
+    <application
+        android:label="白果助手"
+        android:icon="@mipmap/ic_launcher"
+        android:description="@string/moddesc"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:forceQueryable="true">
+        <activity
+            android:theme="@android:style/Theme.Material.Light.NoActionBar"
+            android:label="白果助手"
+            android:name="com.hgdj.mod.SettingsActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS"/>
+            </intent-filter>
+        </activity>
+        <activity-alias
+            android:label="白果助手"
+            android:icon="@mipmap/ic_launcher"
+            android:name=".LauncherAlias"
+            android:enabled="true"
+            android:exported="true"
+            android:targetActivity=".SettingsActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+    </application>
+</manifest>
